@@ -1,0 +1,283 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-public-registration-form-with-fields-name-text-batch-year-selector-or-text-gender-dropdown-with-options-male-female-other-phone-text-with-validation-members-count-number-input-and-notes-textarea-form-must-be-mobile-friendly",
+      "featureTitle": "Create a public registration form with fields: Name (text), Batch (year selector or text), Gender (dropdown with options Male/Female/Other), Phone (text with validation), Members count (number input), and Notes (textarea). Form must be mobile-friendly.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useRegister.ts",
+        "frontend/src/pages/RegisterPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-a-qr-code-containing-the-alumni-id-after-registration-display-a-ticket-page-showing-the-qr-code-alumni-details-name-batch-alumni-id-event-details-date-22-march-sunday-venue-gvnc-self-finance-college-seminar-hall-department-statistics",
+      "featureTitle": "Generate a QR code containing the Alumni ID after registration. Display a ticket page showing the QR code, alumni details (name, batch, Alumni ID), event details (date: 22 March Sunday, venue: GVNC Self Finance College Seminar Hall, department: Statistics).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useGetAlumni.ts",
+        "frontend/src/pages/TicketPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-qr-code-download-functionality-allowing-users-to-save-the-qr-ticket-as-an-image-file-to-their-device",
+      "featureTitle": "Implement QR code download functionality allowing users to save the QR ticket as an image file to their device.",
+      "files": [
+        "frontend/src/pages/TicketPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-whatsapp-share-functionality-to-share-the-qr-ticket-generate-a-shareable-link-or-image-that-opens-whatsapp-with-the-ticket-ready-to-send",
+      "featureTitle": "Add WhatsApp share functionality to share the QR ticket. Generate a shareable link or image that opens WhatsApp with the ticket ready to send.",
+      "files": [
+        "frontend/src/pages/TicketPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-and-staff-login-system-with-two-user-roles-admin-and-staff-implement-authentication-that-restricts-access-to-dashboard-and-scanner-pages-based-on-login-status",
+      "featureTitle": "Create admin and staff login system with two user roles: admin and staff. Implement authentication that restricts access to dashboard and scanner pages based on login status.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/components/ProtectedRoute.tsx",
+        "frontend/src/hooks/useGetCallerUserProfile.ts",
+        "frontend/src/hooks/useSaveCallerUserProfile.ts",
+        "frontend/src/pages/LoginPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-admin-dashboard-displaying-total-registrations-count-batch-wise-registration-count-grouped-by-batch-year-gender-wise-count-breakdown-by-male-female-other-total-attendees-count-checked-in-and-attendance-count",
+      "featureTitle": "Build admin dashboard displaying: total registrations count, batch-wise registration count (grouped by batch year), gender-wise count (breakdown by Male/Female/Other), total attendees count (checked-in), and attendance count.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useGetDashboardStats.ts",
+        "frontend/src/pages/AdminDashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-qr-scanner-page-that-uses-the-device-camera-to-scan-qr-codes-upon-successful-scan-display-the-alumni-profile-name-batch-alumni-id-phone-members-count-notes-include-a-check-in-button-to-mark-attendance-prevent-duplicate-check-ins-and-save-the-check-in-timestamp",
+      "featureTitle": "Create QR scanner page that uses the device camera to scan QR codes. Upon successful scan, display the alumni profile (name, batch, Alumni ID, phone, members count, notes). Include a check-in button to mark attendance, prevent duplicate check-ins, and save the check-in timestamp.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useCheckIn.ts",
+        "frontend/src/pages/ScannerPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-live-attendance-screen-designed-for-big-display-showing-real-time-checked-in-attendees-display-should-auto-refresh-and-show-recent-check-ins-with-names-and-timestamps",
+      "featureTitle": "Create a live attendance screen designed for big display showing real-time checked-in attendees. Display should auto-refresh and show recent check-ins with names and timestamps.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useGetRecentCheckIns.ts",
+        "frontend/src/pages/LiveAttendancePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-qr-ticket-resend-functionality-allowing-users-to-retrieve-their-ticket-by-entering-their-phone-number-or-alumni-id",
+      "featureTitle": "Implement QR ticket resend functionality allowing users to retrieve their ticket by entering their phone number or Alumni ID.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useGetAlumniByPhone.ts",
+        "frontend/src/pages/ResendTicketPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-announcement-section-accessible-from-the-admin-dashboard-where-admins-can-post-announcements-visible-to-all-users-on-the-public-facing-pages",
+      "featureTitle": "Add an announcement section accessible from the admin dashboard where admins can post announcements visible to all users on the public-facing pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AnnouncementsBanner.tsx",
+        "frontend/src/hooks/useCreateAnnouncement.ts",
+        "frontend/src/hooks/useDeleteAnnouncement.ts",
+        "frontend/src/hooks/useGetAnnouncements.ts",
+        "frontend/src/pages/AnnouncementsAdminPage.tsx",
+        "frontend/src/pages/RegisterPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-excel-export-functionality-in-the-admin-dashboard-to-export-all-registration-data-including-name-batch-gender-phone-members-count-notes-alumni-id-check-in-status-and-check-in-timestamp",
+      "featureTitle": "Implement Excel export functionality in the admin dashboard to export all registration data including name, batch, gender, phone, members count, notes, Alumni ID, check-in status, and check-in timestamp.",
+      "files": [
+        "frontend/src/pages/AdminDashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-the-application-with-a-modern-statistics-theme-featuring-an-analytics-style-background-use-data-visualization-aesthetics-charts-graphs-grids-as-visual-motifs-ensure-all-pages-are-mobile-friendly-with-a-simple-clean-ui-that-prioritizes-usability-on-mobile-devices",
+      "featureTitle": "Design the application with a modern statistics theme featuring an analytics-style background. Use data visualization aesthetics (charts, graphs, grids) as visual motifs. Ensure all pages are mobile-friendly with a simple, clean UI that prioritizes usability on mobile devices.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

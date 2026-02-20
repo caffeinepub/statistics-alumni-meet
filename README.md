@@ -1,2 +1,3 @@
-# statistics-alumni-meet
-Exported from Caffeine project: Statistics Alumni Meet
+## Statistics Alumni Meet
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

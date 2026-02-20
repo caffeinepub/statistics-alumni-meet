@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Event management website for Statistics Alumni Meet at GVNC Self Finance College on March 22. Features public registration with QR ticket generation, admin dashboard with analytics, QR scanner for check-ins, and live attendance display.",
+  "architectural_notes": [
+    "Event: Statistics Alumni Meet on March 22, Sunday at GVNC Self Finance College Seminar Hall",
+    "Alumni ID format: STAT-BATCH-001 (department-batch-sequential number)",
+    "QR code generation for tickets with profile data embedded",
+    "Mobile-first responsive design with statistics/analytics theme",
+    "Camera access required for QR scanning feature",
+    "Two user roles: Admin and Staff with login authentication",
+    "Real-time attendance tracking with duplicate check-in prevention"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Analytics-style background with abstract data visualization elements including grid lines, chart patterns, and statistical graphs in modern color palette (analytics-bg.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-public-registration-form-with-fields-name-text-batch-year-selector-or-text-gender-dropdown-with-options-male-female-other-phone-text-with-validation-members-count-number-input-and-notes-textarea-form-must-be-mobile-friendly",
+      "title": "Create a public registration form with fields: Name (text), Batch (year selector or text), Gender (dropdown with options Male/Female/Other), Phone (text with validation), Members count (number input), and Notes (textarea). Form must be mobile-friendly.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-a-qr-code-containing-the-alumni-id-after-registration-display-a-ticket-page-showing-the-qr-code-alumni-details-name-batch-alumni-id-event-details-date-22-march-sunday-venue-gvnc-self-finance-college-seminar-hall-department-statistics",
+      "title": "Generate a QR code containing the Alumni ID after registration. Display a ticket page showing the QR code, alumni details (name, batch, Alumni ID), event details (date: 22 March Sunday, venue: GVNC Self Finance College Seminar Hall, department: Statistics).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-qr-code-download-functionality-allowing-users-to-save-the-qr-ticket-as-an-image-file-to-their-device",
+      "title": "Implement QR code download functionality allowing users to save the QR ticket as an image file to their device.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-whatsapp-share-functionality-to-share-the-qr-ticket-generate-a-shareable-link-or-image-that-opens-whatsapp-with-the-ticket-ready-to-send",
+      "title": "Add WhatsApp share functionality to share the QR ticket. Generate a shareable link or image that opens WhatsApp with the ticket ready to send.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-admin-and-staff-login-system-with-two-user-roles-admin-and-staff-implement-authentication-that-restricts-access-to-dashboard-and-scanner-pages-based-on-login-status",
+      "title": "Create admin and staff login system with two user roles: admin and staff. Implement authentication that restricts access to dashboard and scanner pages based on login status.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-admin-dashboard-displaying-total-registrations-count-batch-wise-registration-count-grouped-by-batch-year-gender-wise-count-breakdown-by-male-female-other-total-attendees-count-checked-in-and-attendance-count",
+      "title": "Build admin dashboard displaying: total registrations count, batch-wise registration count (grouped by batch year), gender-wise count (breakdown by Male/Female/Other), total attendees count (checked-in), and attendance count.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-qr-scanner-page-that-uses-the-device-camera-to-scan-qr-codes-upon-successful-scan-display-the-alumni-profile-name-batch-alumni-id-phone-members-count-notes-include-a-check-in-button-to-mark-attendance-prevent-duplicate-check-ins-and-save-the-check-in-timestamp",
+      "title": "Create QR scanner page that uses the device camera to scan QR codes. Upon successful scan, display the alumni profile (name, batch, Alumni ID, phone, members count, notes). Include a check-in button to mark attendance, prevent duplicate check-ins, and save the check-in timestamp.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-live-attendance-screen-designed-for-big-display-showing-real-time-checked-in-attendees-display-should-auto-refresh-and-show-recent-check-ins-with-names-and-timestamps",
+      "title": "Create a live attendance screen designed for big display showing real-time checked-in attendees. Display should auto-refresh and show recent check-ins with names and timestamps.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-qr-ticket-resend-functionality-allowing-users-to-retrieve-their-ticket-by-entering-their-phone-number-or-alumni-id",
+      "title": "Implement QR ticket resend functionality allowing users to retrieve their ticket by entering their phone number or Alumni ID.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-announcement-section-accessible-from-the-admin-dashboard-where-admins-can-post-announcements-visible-to-all-users-on-the-public-facing-pages",
+      "title": "Add an announcement section accessible from the admin dashboard where admins can post announcements visible to all users on the public-facing pages.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-excel-export-functionality-in-the-admin-dashboard-to-export-all-registration-data-including-name-batch-gender-phone-members-count-notes-alumni-id-check-in-status-and-check-in-timestamp",
+      "title": "Implement Excel export functionality in the admin dashboard to export all registration data including name, batch, gender, phone, members count, notes, Alumni ID, check-in status, and check-in timestamp.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-the-application-with-a-modern-statistics-theme-featuring-an-analytics-style-background-use-data-visualization-aesthetics-charts-graphs-grids-as-visual-motifs-ensure-all-pages-are-mobile-friendly-with-a-simple-clean-ui-that-prioritizes-usability-on-mobile-devices",
+      "title": "Design the application with a modern statistics theme featuring an analytics-style background. Use data visualization aesthetics (charts, graphs, grids) as visual motifs. Ensure all pages are mobile-friendly with a simple, clean UI that prioritizes usability on mobile devices.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Public registration form with name, batch, gender, phone, members count, and notes fields",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Generate unique Alumni ID in format STAT-BATCH-001 after registration",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Generate QR ticket after registration with ticket page, download, and WhatsApp share",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Admin and staff login system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Admin dashboard showing total registrations, batch-wise count, gender-wise count, total attendees, and attendance count",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "QR scanner page using phone camera to show alumni profile and check-in with duplicate prevention and timestamp",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Live attendance screen for big display",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "QR ticket resend functionality",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Announcement section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Export data to Excel functionality",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Generate unique Alumni ID in the format STAT-BATCH-001 upon successful registration, where BATCH is the user's batch year and 001 increments sequentially for each batch. Store this ID with the registration record.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Statistics Alumni Meet",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

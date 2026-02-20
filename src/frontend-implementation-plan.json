@@ -1,0 +1,347 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Statistics Alumni Meet - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a public registration form with fields for name, batch, gender, phone, members count, and notes that is mobile-friendly",
+      "acceptanceCriteria": [
+        "Form displays all six fields with appropriate input types",
+        "Phone field validates format",
+        "Form is responsive and works on mobile devices",
+        "Form submission sends data to backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/RegisterPage.tsx",
+          "operation": "create",
+          "description": "Create registration page with a form containing Name (text input), Batch (text input for year), Gender (select dropdown with Male/Female/Other options), Phone (text input with validation pattern), Members Count (number input), and Notes (textarea). Use Tailwind CSS for mobile-responsive styling. Form submits to backend.register() and navigates to ticket page on success. Include proper error handling and loading states."
+        },
+        {
+          "path": "frontend/src/hooks/useRegister.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook for registration that calls backend.register() with RegistrationData. Returns mutation with loading, error, and success states. Handle backend errors gracefully."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /register pointing to RegisterPage component. Ensure this route is accessible without authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Generate QR code containing Alumni ID and display ticket page with alumni details and event information",
+      "acceptanceCriteria": [
+        "QR code is generated and contains Alumni ID",
+        "Ticket page displays QR code prominently",
+        "Ticket shows alumni name, batch, and Alumni ID",
+        "Ticket displays event date, venue, and department",
+        "Ticket page is accessible after registration"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/TicketPage.tsx",
+          "operation": "create",
+          "description": "Create ticket display page that receives Alumni ID from URL parameter or navigation state. Fetch alumni details using backend.getAlumni(). Display QR code generated from Alumni ID using qrcode.react library. Show alumni name, batch, and Alumni ID prominently. Display static event details: Date: 22 March Sunday, Venue: GVNC Self Finance College Seminar Hall, Department: Statistics. Style with statistics theme using Tailwind CSS. Make fully responsive for mobile viewing."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAlumni.ts",
+          "operation": "create",
+          "description": "Create React Query hook to fetch alumni record by ID using backend.getAlumni(). Handle loading, error, and null states. Enable query only when alumniId is provided."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /ticket/:alumniId pointing to TicketPage component. Route should be accessible without authentication to allow public ticket viewing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement QR code download functionality to save ticket as image file",
+      "acceptanceCriteria": [
+        "Download button is present on ticket page",
+        "Clicking download saves QR ticket as image",
+        "Downloaded image includes QR code and ticket details"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/TicketPage.tsx",
+          "operation": "modify",
+          "description": "Add download button that captures the ticket container as an image using html2canvas library. Download the generated image with filename format 'alumni-ticket-{alumniId}.png'. Ensure the captured image includes QR code, alumni details, and event information. Add loading state during image generation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add WhatsApp share functionality to share QR ticket",
+      "acceptanceCriteria": [
+        "WhatsApp share button is present on ticket page",
+        "Clicking button opens WhatsApp with ticket content",
+        "Shared content includes QR code or ticket link"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/TicketPage.tsx",
+          "operation": "modify",
+          "description": "Add WhatsApp share button that opens WhatsApp with a shareable message including the ticket URL (current page URL). Use whatsapp://send or web.whatsapp.com URL scheme with pre-filled text containing alumni name, event details, and ticket link. Detect mobile vs desktop for appropriate WhatsApp URL."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create login system for admin and staff with authentication that restricts dashboard and scanner access",
+      "acceptanceCriteria": [
+        "Login page accepts credentials for admin and staff",
+        "Authentication persists across sessions",
+        "Unauthorized users cannot access protected pages",
+        "Admin and staff roles are distinguished in backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "create",
+          "description": "Create login page using Internet Identity authentication from authorization component. Use the useInternetIdentity hook to handle login flow. After successful authentication, check if user has a profile using getCallerUserProfile(). If no profile exists, prompt user to set their name and role (display only, role is assigned by admin). Style with statistics theme and ensure mobile responsiveness."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create modal component for first-time user profile setup. Display when authenticated user has no profile (userProfile === null). Form collects user name. Call saveCallerUserProfile() to save. Use useGetCallerUserProfile hook with proper loading states to prevent modal flash. Close modal after successful save and refetch profile."
+        },
+        {
+          "path": "frontend/src/components/ProtectedRoute.tsx",
+          "operation": "create",
+          "description": "Create protected route wrapper component that checks authentication status using useInternetIdentity. If not authenticated, redirect to login page. Optionally accept requiredRole prop to check user role via backend.getCallerUserRole(). Show loading state while checking authentication. Use this wrapper for admin dashboard and scanner routes."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create React Query hook following authorization component guidelines to fetch current user profile using backend.getCallerUserProfile(). Handle actor dependency properly to prevent profile setup modal flash. Return isLoading that accounts for actor fetching state."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook to save user profile using backend.saveCallerUserProfile(). Invalidate currentUserProfile query on success."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /login pointing to LoginPage. Wrap admin dashboard and scanner routes with ProtectedRoute component to require authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build admin dashboard displaying registration and attendance statistics with batch-wise and gender-wise breakdowns",
+      "acceptanceCriteria": [
+        "Dashboard shows total registration count",
+        "Batch-wise counts are grouped and displayed",
+        "Gender-wise breakdown is visible",
+        "Total checked-in attendees count is shown",
+        "All counts update in real-time or on refresh"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create admin dashboard page that fetches statistics using backend.getDashboardStats(). Display total registrations, total attendees (checked-in count), batch-wise registration counts (as list or chart), and gender-wise counts (as breakdown). Use card-based layout with data visualization aesthetics. Include navigation links to scanner, live attendance, and announcements sections. Style with statistics theme using grid patterns and modern analytics colors. Ensure mobile responsiveness."
+        },
+        {
+          "path": "frontend/src/hooks/useGetDashboardStats.ts",
+          "operation": "create",
+          "description": "Create React Query hook to fetch dashboard statistics using backend.getDashboardStats(). Enable auto-refetch on window focus for near real-time updates. Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /admin/dashboard pointing to AdminDashboardPage wrapped in ProtectedRoute requiring authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create QR scanner page with camera access to scan codes, display alumni profile, and mark check-in with duplicate prevention",
+      "acceptanceCriteria": [
+        "Scanner page accesses device camera",
+        "QR code scanning extracts Alumni ID",
+        "Alumni profile is retrieved and displayed",
+        "Check-in button marks attendance with timestamp",
+        "Duplicate check-ins are blocked with clear message",
+        "Scanner works on mobile devices"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ScannerPage.tsx",
+          "operation": "create",
+          "description": "Create scanner page using the qr-code component's useQRScanner hook. Configure with facingMode: 'environment' for back camera. Display video preview with explicit dimensions (aspect-ratio wrapper to prevent collapse). When QR code is scanned, extract Alumni ID from qrResults[0].data and fetch alumni record using backend.getAlumni(). Display alumni profile (name, batch, phone, members count, notes, check-in status). Show check-in button if not already checked in. Call backend.checkIn() on button click. Handle duplicate check-in errors from backend with clear user message. Include start/stop scanning controls and camera switch button (mobile only). Verify qr-code component usage instructions before implementing. Style for mobile-first use with statistics theme."
+        },
+        {
+          "path": "frontend/src/hooks/useCheckIn.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook for check-in using backend.checkIn(alumniId). Handle success and error states. On success, invalidate alumni query and dashboard stats to refresh data."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /scanner pointing to ScannerPage wrapped in ProtectedRoute requiring authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create live attendance screen for big display showing real-time checked-in attendees with auto-refresh",
+      "acceptanceCriteria": [
+        "Live screen displays checked-in attendees in real-time",
+        "Screen auto-refreshes without manual intervention",
+        "Recent check-ins are highlighted",
+        "Display is optimized for large screens"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LiveAttendancePage.tsx",
+          "operation": "create",
+          "description": "Create live attendance display page that fetches recent check-ins using backend.getRecentCheckIns(). Configure React Query with refetchInterval for auto-refresh every 5 seconds. Display checked-in attendees in a scrolling list with name, batch, Alumni ID, and check-in timestamp. Highlight most recent check-ins (e.g., last 5) with distinct styling. Optimize layout for large screen display with large fonts and clear spacing. Use statistics theme with grid background. Show total attendees count at top."
+        },
+        {
+          "path": "frontend/src/hooks/useGetRecentCheckIns.ts",
+          "operation": "create",
+          "description": "Create React Query hook to fetch recent check-ins using backend.getRecentCheckIns(limit). Configure with refetchInterval: 5000 for auto-refresh. Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /live-attendance pointing to LiveAttendancePage. Route should be accessible without authentication for public display."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement ticket resend functionality by phone number or Alumni ID",
+      "acceptanceCriteria": [
+        "Resend page accepts phone number or Alumni ID",
+        "System retrieves and displays existing ticket",
+        "User can download or share resent ticket"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ResendTicketPage.tsx",
+          "operation": "create",
+          "description": "Create ticket resend page with form accepting either phone number or Alumni ID. Provide two input fields with radio button or tab selection to choose search method. On submit, call backend.getAlumniByPhone() or backend.getAlumni() based on input. If found, navigate to TicketPage with the alumni ID. If not found, display clear error message. Style with statistics theme and ensure mobile responsiveness."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAlumniByPhone.ts",
+          "operation": "create",
+          "description": "Create React Query hook to fetch alumni record by phone using backend.getAlumniByPhone(). Handle loading, error, and null result states. Disable query until phone is provided."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /resend-ticket pointing to ResendTicketPage. Route should be accessible without authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add announcement section accessible from admin dashboard where admins can post public announcements",
+      "acceptanceCriteria": [
+        "Admin can create, edit, and delete announcements",
+        "Announcements are displayed on public pages",
+        "Announcements show title, content, and timestamp"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AnnouncementsAdminPage.tsx",
+          "operation": "create",
+          "description": "Create admin announcements management page that fetches announcements using backend.getAnnouncements(). Display list of existing announcements with title, content, and timestamp. Provide form to create new announcement with title and content fields calling backend.createAnnouncement(). Add delete button for each announcement calling backend.deleteAnnouncement(). Style with statistics theme and ensure mobile responsiveness."
+        },
+        {
+          "path": "frontend/src/components/AnnouncementsBanner.tsx",
+          "operation": "create",
+          "description": "Create announcements banner component that fetches and displays public announcements using backend.getAnnouncements(). Show latest 3 announcements in a scrolling or carousel format with title and content preview. Style to fit within any page layout without disrupting main content. Use statistics theme colors."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAnnouncements.ts",
+          "operation": "create",
+          "description": "Create React Query hook to fetch announcements using backend.getAnnouncements(). Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/hooks/useCreateAnnouncement.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook for creating announcements using backend.createAnnouncement(). Invalidate announcements query on success."
+        },
+        {
+          "path": "frontend/src/hooks/useDeleteAnnouncement.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook for deleting announcements using backend.deleteAnnouncement(). Invalidate announcements query on success."
+        },
+        {
+          "path": "frontend/src/pages/RegisterPage.tsx",
+          "operation": "modify",
+          "description": "Import and include AnnouncementsBanner component at the top of registration page to display public announcements."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /admin/announcements pointing to AnnouncementsAdminPage wrapped in ProtectedRoute requiring authentication. Add navigation link from AdminDashboardPage to this route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement Excel export functionality in admin dashboard for all registration data",
+      "acceptanceCriteria": [
+        "Export button is present in admin dashboard",
+        "Excel file contains all registration and check-in data",
+        "File downloads successfully with proper formatting",
+        "All relevant fields are included in export"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboardPage.tsx",
+          "operation": "modify",
+          "description": "Add Excel export button to admin dashboard. On click, fetch all registrations using backend.getAllRegistrations() and convert to Excel format using xlsx library. Include columns: Name, Batch, Gender, Phone, Members Count, Notes, Alumni ID, Check-in Status (Yes/No), Check-in Timestamp. Download file with name 'alumni-registrations-{date}.xlsx'. Show loading state during export."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAllRegistrations.ts",
+          "operation": "create",
+          "description": "Create React Query hook to fetch all registration records using backend.getAllRegistrations(). Disable automatic fetching; only trigger manually for export functionality. Handle loading and error states."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Design application with modern statistics theme, analytics-style background, and mobile-friendly UI",
+      "acceptanceCriteria": [
+        "Visual theme incorporates statistics and analytics motifs",
+        "Background uses data-inspired design elements",
+        "All pages are responsive and mobile-optimized",
+        "UI is clean and simple across all screen sizes",
+        "Color scheme and typography reflect modern analytics aesthetic"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global CSS custom properties for statistics theme colors (primary: blue/teal analytics palette, secondary, accent). Set body background to use the generated analytics-bg image at frontend/public/assets/generated/analytics-bg.dim_1920x1080.png with appropriate background-size and background-attachment. Apply modern analytics-inspired typography (clean sans-serif fonts). Add utility classes for data visualization aesthetics like grid overlays, subtle gradients, and card shadows."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors for statistics/analytics palette (blue, teal, chart colors). Add custom spacing, border radius, and box shadow values for modern data visualization aesthetic. Configure responsive breakpoints ensuring mobile-first approach. Add custom background image utilities if needed for layered grid effects."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with consistent header/navigation and footer. Header includes app title 'Statistics Alumni Meet', navigation menu (conditional based on auth status), and login/logout button. Use statistics theme styling with subtle grid patterns or data viz motifs. Ensure responsive mobile navigation (hamburger menu). Use throughout the app for consistent branding."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component to apply consistent theme and navigation across pages. Ensure the generated analytics background image is visible throughout the app via global CSS."
+        }
+      ]
+    }
+  ]
+}

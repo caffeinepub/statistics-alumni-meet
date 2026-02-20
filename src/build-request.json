@@ -1,0 +1,279 @@
+{
+  "kind": "build_request",
+  "title": "Build Statistics Alumni Meet event website with registration, QR tickets, and admin dashboard",
+  "projectName": "Statistics Alumni Meet",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a public registration form with fields: Name (text), Batch (year selector or text), Gender (dropdown with options Male/Female/Other), Phone (text with validation), Members count (number input), and Notes (textarea). Form must be mobile-friendly.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "Public registration form:\n- Name\n- Batch\n- Gender\n- Phone\n- Members count\n- Notes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form displays all six fields with appropriate input types",
+        "Phone field validates format",
+        "Form is responsive and works on mobile devices",
+        "Form submission sends data to backend"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Generate unique Alumni ID in the format STAT-BATCH-001 upon successful registration, where BATCH is the user's batch year and 001 increments sequentially for each batch. Store this ID with the registration record.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "Generate unique Alumni ID (STAT-BATCH-001)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Alumni ID follows exact format STAT-{batch}-{sequential_number}",
+        "Sequential number is unique per batch and zero-padded to 3 digits",
+        "Alumni ID is returned upon registration",
+        "No duplicate IDs are generated"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Generate a QR code containing the Alumni ID after registration. Display a ticket page showing the QR code, alumni details (name, batch, Alumni ID), event details (date: 22 March Sunday, venue: GVNC Self Finance College Seminar Hall, department: Statistics).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "Generate QR ticket",
+          "Show ticket page",
+          "Date: 22 March Sunday\nVenue: GVNC Self Finance College Seminar Hall\nDepartment: Statistics"
+        ]
+      },
+      "acceptanceCriteria": [
+        "QR code is generated and contains Alumni ID",
+        "Ticket page displays QR code prominently",
+        "Ticket shows alumni name, batch, and Alumni ID",
+        "Ticket displays event date, venue, and department",
+        "Ticket page is accessible after registration"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement QR code download functionality allowing users to save the QR ticket as an image file to their device.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "Allow QR download"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Download button is present on ticket page",
+        "Clicking download saves QR ticket as image",
+        "Downloaded image includes QR code and ticket details"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add WhatsApp share functionality to share the QR ticket. Generate a shareable link or image that opens WhatsApp with the ticket ready to send.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "WhatsApp share ticket"
+        ]
+      },
+      "acceptanceCriteria": [
+        "WhatsApp share button is present on ticket page",
+        "Clicking button opens WhatsApp with ticket content",
+        "Shared content includes QR code or ticket link"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create admin and staff login system with two user roles: admin and staff. Implement authentication that restricts access to dashboard and scanner pages based on login status.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "Admin login and staff login"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Login page accepts credentials for admin and staff",
+        "Authentication persists across sessions",
+        "Unauthorized users cannot access protected pages",
+        "Admin and staff roles are distinguished in backend"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build admin dashboard displaying: total registrations count, batch-wise registration count (grouped by batch year), gender-wise count (breakdown by Male/Female/Other), total attendees count (checked-in), and attendance count.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "Dashboard:\n- Total registrations\n- Batch wise count\n- Gender wise count\n- Total attendees\n- Attendance count"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows total registration count",
+        "Batch-wise counts are grouped and displayed",
+        "Gender-wise breakdown is visible",
+        "Total checked-in attendees count is shown",
+        "All counts update in real-time or on refresh"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create QR scanner page that uses the device camera to scan QR codes. Upon successful scan, display the alumni profile (name, batch, Alumni ID, phone, members count, notes). Include a check-in button to mark attendance, prevent duplicate check-ins, and save the check-in timestamp.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "SCANNER PAGE:\n- QR scanner using phone camera\n- Show alumni profile\n- Check-in button\n- Prevent duplicate check-in\n- Save timestamp"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Scanner page accesses device camera",
+        "QR code scanning extracts Alumni ID",
+        "Alumni profile is retrieved and displayed",
+        "Check-in button marks attendance with timestamp",
+        "Duplicate check-ins are blocked with clear message",
+        "Scanner works on mobile devices"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create a live attendance screen designed for big display showing real-time checked-in attendees. Display should auto-refresh and show recent check-ins with names and timestamps.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "Live attendance screen (big display)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Live screen displays checked-in attendees in real-time",
+        "Screen auto-refreshes without manual intervention",
+        "Recent check-ins are highlighted",
+        "Display is optimized for large screens"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement QR ticket resend functionality allowing users to retrieve their ticket by entering their phone number or Alumni ID.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "QR resend"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Resend page accepts phone number or Alumni ID",
+        "System retrieves and displays existing ticket",
+        "User can download or share resent ticket"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add an announcement section accessible from the admin dashboard where admins can post announcements visible to all users on the public-facing pages.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "Announcement section"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can create, edit, and delete announcements",
+        "Announcements are displayed on public pages",
+        "Announcements show title, content, and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Implement Excel export functionality in the admin dashboard to export all registration data including name, batch, gender, phone, members count, notes, Alumni ID, check-in status, and check-in timestamp.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "Export Excel"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Export button is present in admin dashboard",
+        "Excel file contains all registration and check-in data",
+        "File downloads successfully with proper formatting",
+        "All relevant fields are included in export"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Design the application with a modern statistics theme featuring an analytics-style background. Use data visualization aesthetics (charts, graphs, grids) as visual motifs. Ensure all pages are mobile-friendly with a simple, clean UI that prioritizes usability on mobile devices.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "Modern statistics theme with analytics style background.\nMobile friendly simple UI."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual theme incorporates statistics and analytics motifs",
+        "Background uses data-inspired design elements",
+        "All pages are responsive and mobile-optimized",
+        "UI is clean and simple across all screen sizes",
+        "Color scheme and typography reflect modern analytics aesthetic"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must reside in the single main actor file (backend/main.mo)",
+    "Do not modify immutable frontend paths: hooks/useInternetIdentity.ts, hooks/useInternetIdentity.tsx, hooks/useActor.ts, main.tsx, components/ui",
+    "Use only React, Tailwind CSS, and React Query for frontend",
+    "QR scanner must work with device camera on mobile browsers"
+  ],
+  "nonGoals": [
+    "SMS notifications",
+    "Email functionality",
+    "Payment processing",
+    "Multi-language support",
+    "Social media integrations beyond WhatsApp share",
+    "Real-time WebSocket connections",
+    "External database integration"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Analytics-style background with abstract data visualization elements including grid lines, chart patterns, and statistical graphs in modern color palette (analytics-bg.dim_1920x1080.png)"
+    ],
+    "edits": []
+  }
+}

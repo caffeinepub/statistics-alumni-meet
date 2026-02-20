@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.625rem;
+        --background: 0.98 0.01 240;
+        --foreground: 0.145 0.02 240;
+        --card: 1 0 0;
+        --card-foreground: 0.145 0.02 240;
+        --popover: 1 0 0;
+        --popover-foreground: 0.145 0.02 240;
+        --primary: 0.55 0.18 240;
+        --primary-foreground: 0.99 0 0;
+        --secondary: 0.95 0.01 240;
+        --secondary-foreground: 0.145 0.02 240;
+        --muted: 0.96 0.01 240;
+        --muted-foreground: 0.5 0.01 240;
+        --accent: 0.95 0.01 240;
+        --accent-foreground: 0.145 0.02 240;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        --border: 0.9 0.01 240;
+        --input: 0.9 0.01 240;
+        --ring: 0.55 0.18 240;
+        --chart-1: 0.6 0.2 220;
+        --chart-2: 0.65 0.18 180;
+        --chart-3: 0.55 0.15 280;
+        --chart-4: 0.7 0.2 160;
+        --chart-5: 0.5 0.18 300;
+        --sidebar: 0.985 0 0;
+        --sidebar-foreground: 0.145 0.02 240;
+        --sidebar-primary: 0.55 0.18 240;
+        --sidebar-primary-foreground: 0.985 0 0;
+        --sidebar-accent: 0.95 0.01 240;
+        --sidebar-accent-foreground: 0.145 0.02 240;
+        --sidebar-border: 0.9 0.01 240;
+        --sidebar-ring: 0.55 0.18 240;
+    }
+
+    .dark {
+        --background: 0.12 0.02 240;
+        --foreground: 0.98 0.01 240;
+        --card: 0.15 0.02 240;
+        --card-foreground: 0.98 0.01 240;
+        --popover: 0.15 0.02 240;
+        --popover-foreground: 0.98 0.01 240;
+        --primary: 0.65 0.2 220;
+        --primary-foreground: 0.12 0.02 240;
+        --secondary: 0.2 0.02 240;
+        --secondary-foreground: 0.98 0.01 240;
+        --muted: 0.2 0.02 240;
+        --muted-foreground: 0.65 0.01 240;
+        --accent: 0.25 0.02 240;
+        --accent-foreground: 0.98 0.01 240;
+        --destructive: 0.65 0.22 25;
+        --destructive-foreground: 0.98 0.01 240;
+        --border: 0.25 0.02 240;
+        --input: 0.25 0.02 240;
+        --ring: 0.65 0.2 220;
+        --chart-1: 0.65 0.22 220;
+        --chart-2: 0.7 0.2 180;
+        --chart-3: 0.6 0.18 280;
+        --chart-4: 0.75 0.22 160;
+        --chart-5: 0.55 0.2 300;
+        --sidebar: 0.15 0.02 240;
+        --sidebar-foreground: 0.98 0.01 240;
+        --sidebar-primary: 0.65 0.2 220;
+        --sidebar-primary-foreground: 0.98 0.01 240;
+        --sidebar-accent: 0.2 0.02 240;
+        --sidebar-accent-foreground: 0.98 0.01 240;
+        --sidebar-border: 0.25 0.02 240;
+        --sidebar-ring: 0.65 0.2 220;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        background-image: url('/assets/generated/analytics-bg.dim_1920x1080.png');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, 
+            oklch(var(--background) / 0.95) 0%, 
+            oklch(var(--background) / 0.92) 50%,
+            oklch(var(--background) / 0.95) 100%
+        );
+        z-index: -1;
+        pointer-events: none;
+    }
+}
+
+@layer utilities {
+    .data-grid-bg {
+        background-image: 
+            linear-gradient(oklch(var(--border) / 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, oklch(var(--border) / 0.1) 1px, transparent 1px);
+        background-size: 20px 20px;
+    }
+}
